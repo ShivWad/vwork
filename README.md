@@ -14,7 +14,7 @@ Leave out `media/WE - WORKS PORTFILIO.pdf` too. It shows a personal name, phone 
 
 Browsers keep files for 10 minutes on GitHub Pages, so a visitor can end up with a mix of old and new code. After changing any CSS or JS, raise the `?v=` number everywhere, using the same number in every file:
 
-`sed -i 's/?v=3/?v=4/g' index.html js/main.js js/hero.js js/model.js`
+`sed -i 's/?v=4/?v=5/g' index.html js/main.js js/hero.js js/model.js`
 
 ## Before launch
 

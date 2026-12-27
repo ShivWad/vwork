@@ -1,5 +1,5 @@
 // A toy robot modelled in code. Left of the line: the mesh. Right of it: the finished surface.
-import * as T from './vendor/three.js?v=3';
+import * as T from './vendor/three.js?v=4';
 
 export function startModel({ canvas, reduced }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
