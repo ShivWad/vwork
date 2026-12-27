@@ -1,5 +1,5 @@
 // The hero: fourteen pieces that spell V WORKS, then rebuild themselves into the things V Works makes.
-import * as T from './vendor/three.js';
+import * as T from './vendor/three.js?v=3';
 
 const W = 1.4; // bar thickness in world units
 const COLORS = { red: 0xff4a1c, yellow: 0xffc21a, white: 0xffffff, green: 0x0a7a52, ink: 0x17235a };

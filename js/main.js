@@ -1,5 +1,5 @@
-import { contact, videos } from './config.js';
-import Lenis from './vendor/lenis.js';
+import { contact, videos } from './config.js?v=3';
+import Lenis from './vendor/lenis.js?v=3';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,7 +11,7 @@ const glide = reduced ? null : new Lenis({ autoRaf: true, lerp: 0.09, anchors: t
 
 /* Hero: runs once through every form, then stays put. Any choice stops the tour. */
 const hero = $('.hero'), kit = $$('.kit button');
-import('./hero.js').then(({ startHero }) => {
+import('./hero.js?v=3').then(({ startHero }) => {
   const scene = startHero({ hero, canvas: $('.hero__canvas'), stage: $('.hero__stage'), reduced });
   let timer;
   const pick = b => { press(kit, b); scene.show(b.dataset.form); };
@@ -68,7 +68,7 @@ const view = $('.threed__view');
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  import('./model.js').then(({ startModel }) => startModel({ canvas: $('canvas', view), reduced })).then(m => {
+  import('./model.js?v=3').then(({ startModel }) => startModel({ canvas: $('canvas', view), reduced })).then(m => {
     view.classList.add('is-ready');
     const range = $('.cut__range');
     const sync = () => { view.style.setProperty('--x', `${range.value}%`); m.split(range.value / 100); };
@@ -77,7 +77,9 @@ new IntersectionObserver(([e], io) => {
   }).catch(err => {
     console.warn('3D model unavailable:', err);
     $$('.cut, .cut__range, canvas', view).forEach(n => { n.hidden = true; });
-    $('.paint').hidden = true; $('.threed__fallback').hidden = false;
+    $('.paint').hidden = true; const note = $('.threed__fallback'), probe = document.createElement('canvas');
+    if (probe.getContext('webgl2')) note.textContent = 'The 3D model did not load. Refresh the page to try again.';
+    note.hidden = false;
   });
 }, { rootMargin: '600px' }).observe(view);
 

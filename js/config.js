@@ -1,7 +1,7 @@
-// Used by the enquiry form. The visible phone number and emails are in index.html.
+// Used by the enquiry form. The visible phone number and email are in index.html.
 export const contact = {
   whatsapp: '', // digits only with country code, e.g. '919876543210'
-  email: 'zulfekarahmad15@gmail.com,shivwad2k@gmail.com', // enquiry form recipients, comma separated
+  email: 'zulfekarahmad15@gmail.com', // where the enquiry form sends
   instagram: '' // full profile URL
 };
 

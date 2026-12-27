@@ -10,9 +10,15 @@ Leave out `media/WE - WORKS PORTFILIO.pdf` too. It shows a personal name, phone 
 
 `node serve.mjs`, then open http://localhost:4180.
 
+## Publishing changes
+
+Browsers keep files for 10 minutes on GitHub Pages, so a visitor can end up with a mix of old and new code. After changing any CSS or JS, raise the `?v=` number everywhere, using the same number in every file:
+
+`sed -i 's/?v=3/?v=4/g' index.html js/main.js js/hero.js js/model.js`
+
 ## Before launch
 
-- `js/config.js`: the enquiry form emails the two addresses here. Add a WhatsApp number to send enquiries there instead, and an Instagram link to show it in the footer. The visible phone number and emails are in `index.html`.
+- `js/config.js`: the enquiry form emails the address here. Add a WhatsApp number to send enquiries there instead, and an Instagram link to show it in the footer. The visible phone number and email are in `index.html`.
 - `js/config.js`: add finished videos to `videos`. A shelf under the film appears automatically.
 - `index.html`: `og:image` points at the GitHub Pages address. Update it if you move to your own domain.
 
