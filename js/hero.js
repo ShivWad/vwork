@@ -1,4 +1,4 @@
-// The hero: thirteen pieces that spell VWORK, then rebuild themselves into the things Vwork makes.
+// The hero: fourteen pieces that spell V WORKS, then rebuild themselves into the things V Works makes.
 import * as T from './vendor/three.js';
 
 const W = 1.4; // bar thickness in world units
@@ -18,36 +18,41 @@ const letters = [
   seg(5.3, 2.3, 6.5, -2.3), seg(6.5, -2.3, 7.9, 1.6, { z: 0.5 }), seg(7.9, 1.6, 9.3, -2.3), seg(9.3, -2.3, 10.5, 2.3, { z: 0.5 }),
   at(14.6, 0),
   seg(18.9, -2.3, 18.9, 2.3), at(19.3, 1.1, { z: 0.3 }), seg(19.9, -0.3, 21.3, -2.3, { z: -0.2 }),
-  seg(23.4, -2.3, 23.4, 2.3), seg(24.4, 0.1, 26.1, 2.3, { z: 0.3 }), seg(24.4, -0.1, 26.2, -2.3, { z: -0.1 })
+  seg(23.4, -2.3, 23.4, 2.3), seg(24.4, 0.1, 26.1, 2.3, { z: 0.3 }), seg(24.4, -0.1, 26.2, -2.3, { z: -0.1 }),
+  at(29.2, 0)
 ];
-const move = (p, dx, dy) => ({ ...p, x: p.x + dx, y: p.y + dy });
+// Shift a letter piece, or grow it by k first.
+const move = (p, dx, dy, k = 1) => ({ ...p, x: p.x * k + dx, y: p.y * k + dy, z: p.z * k, s: p.s * k });
 
 const FORMS = {
-  name: { w: 28.4, h: 7, ry: 0, rx: 0, pz: 0, p: letters.map(p => move(p, -13.1, 0)) },
-  nameTall: { w: 16.4, h: 14, ry: 0, rx: 0, pz: 0, p: letters.map((p, i) => i < 6 ? move(p, -5.25, 3.5) : move(p, -19.2, -3.5)) },
+  name: { w: 34.4, h: 7, ry: 0, rx: 0, pz: 0, p: letters.map((p, i) => move(p, i < 2 ? -16.1 : -14.3, 0)) },
+  nameTall: { w: 27.6, h: 18, ry: 0, rx: 0, pz: 0, p: letters.map((p, i) => i < 2 ? move(p, -2.9, 3.9, 1.7) : move(p, -17.8, -5.9)) },
   website: { w: 18.5, h: 12.4, ry: -0.3, rx: 0.06, pz: 0.9, p: [
     seg(-8, -5, -8, 5), seg(8, -5, 8, 5), seg(-7.9, 4.92, 7.9, 4.92, { z: -.12 }), seg(-7.9, -4.92, 7.9, -4.92, { z: -.12 }),
     seg(1.3, 1.1, 5.8, 1.1, { s: .75 }), seg(1.3, -0.5, 4.6, -0.5, { s: .75 }),
     at(-3.6, -1, { s: .84 }),
     seg(-6.2, 3.1, -6.2, 3.1, { s: .5 }), at(4.9, -3.6, { s: .62, rz: Math.PI / 2 }), seg(-5.1, 3.1, -5.1, 3.1, { s: .5 }),
-    seg(-2.6, 3.1, 6, 3.1, { s: .5 }), seg(-4, 3.1, -4, 3.1, { s: .5 }), seg(1.4, -2.7, 2.6, -2.7, { z: .4 })
+    seg(-2.6, 3.1, 6, 3.1, { s: .5 }), seg(-4, 3.1, -4, 3.1, { s: .5 }), seg(1.4, -2.7, 2.6, -2.7, { z: .4 }),
+    at(-8, 0, { s: .1 }) // tucked inside the frame
   ] },
   model: { w: 14, h: 12.6, ry: -0.62, rx: 0.16, pz: 2.8, p: [
     seg(-4.4, -4.4, -4.4, 1, { z: 2.6 }), seg(4.4, -4.4, 4.4, 1, { z: 2.6 }),
     seg(-5, 1, 0, 4.9, { z: 2.85 }), seg(0, 4.9, 5, 1, { z: 3 }), seg(-5, 1, 0, 4.9, { z: -2.85 }), seg(0, 4.9, 5, 1, { z: -3 }),
     at(0, 1.5, { z: 2.4, s: .42 }),
     seg(-4.4, -4.4, -4.4, 1, { z: -2.6 }), at(0, -3.9, { z: 2.4, s: 1.05, rz: Math.PI / 2 }), seg(4.4, -4.4, 4.4, 1, { z: -2.6 }),
-    { ...at(0, 5.1), rx: Math.PI / 2, L: 7 }, seg(-4.3, -4.5, 4.3, -4.5, { z: 2.72 }), seg(-4.3, -4.5, 4.3, -4.5, { z: -2.72 })
+    { ...at(0, 5.1), rx: Math.PI / 2, L: 7 }, seg(-4.3, -4.5, 4.3, -4.5, { z: 2.72 }), seg(-4.3, -4.5, 4.3, -4.5, { z: -2.72 }),
+    at(0, -4.5, { s: .1, z: -2.72 }) // tucked inside a beam
   ] },
-  reel: { w: 10.4, h: 15.6, ry: 0.36, rx: 0.04, pz: 0.5, p: [
+  video: { w: 10.4, h: 15.6, ry: 0.36, rx: 0.04, pz: 0.5, p: [
     seg(-4, -6.4, -4, 6.4), seg(4, -6.4, 4, 6.4), seg(-1.1, -0.3, 1.7, 1.6, { s: .8, z: .14 }), seg(-1.1, 3.5, 1.7, 1.6, { s: .8, z: -.14 }), seg(-1.1, -0.3, -1.1, 3.5, { s: .8 }),
     seg(-3.9, 6.32, 3.9, 6.32, { z: -.12 }),
     at(-2.1, -4, { s: .33 }),
     seg(-0.5, -3.6, 2.3, -3.6, { s: .45 }), at(1.9, -1.9, { s: .4, rz: Math.PI / 2 }), seg(-0.5, -4.5, 1.2, -4.5, { s: .45 }),
-    seg(-3.9, -6.32, 3.9, -6.32, { z: -.12 }), seg(-2.4, -2.2, -0.2, -2.2, { s: .4 }), seg(-0.6, 5.1, 0.6, 5.1, { s: .35 })
+    seg(-3.9, -6.32, 3.9, -6.32, { z: -.12 }), seg(-2.4, -2.2, -0.2, -2.2, { s: .4 }), seg(-0.6, 5.1, 0.6, 5.1, { s: .35 }),
+    at(-4, 0, { s: .1 }) // tucked inside the frame
   ] }
 };
-const PAINT = ['red', 'yellow', 'green', 'white', 'red', 'yellow', 'ink', 'yellow', 'red', 'white', 'green', 'red', 'yellow'];
+const PAINT = ['red', 'yellow', 'green', 'white', 'red', 'yellow', 'ink', 'yellow', 'red', 'white', 'green', 'red', 'yellow', 'ink'];
 
 export function startHero({ hero, canvas, stage, reduced }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -88,6 +93,15 @@ export function startHero({ hero, canvas, stage, reduced }) {
   const bowl = new T.Shape().moveTo(0, -1.65).absarc(0, 0, 1.65, -Math.PI / 2, Math.PI / 2).lineTo(0, -1.65);
   bowl.holes.push(new T.Path().absarc(0.35, 0, 0.42, 0, Math.PI * 2, true));
 
+  const ess = new T.Shape(), end = Math.PI / 6; // two arcs of a thick stroke, with rounded ends
+  ess.absarc(0, 1.15, 1.6, end, Math.PI * 1.5, false);
+  ess.absarc(0, -1.15, 0.7, Math.PI / 2, end - Math.PI, true);
+  ess.absarc(-1.15 * Math.cos(end), -1.15 - 1.15 * Math.sin(end), 0.45, end, end + Math.PI, false);
+  ess.absarc(0, -1.15, 1.6, end - Math.PI, Math.PI / 2, false);
+  ess.absarc(0, 1.15, 0.7, Math.PI * 1.5, end, true);
+  ess.absarc(1.15 * Math.cos(end), 1.15 + 1.15 * Math.sin(end), 0.45, end + Math.PI, end + Math.PI * 2, false);
+  const moulded = { 6: ring, 8: bowl, 13: ess };
+
   const setLength = (piece, L) => {
     if (!piece.base || Math.abs(piece.len - L) < 1e-4) return;
     const a = piece.mesh.geometry.attributes.position, half = (L - W) / 2;
@@ -98,8 +112,8 @@ export function startHero({ hero, canvas, stage, reduced }) {
 
   const KEYS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'L', 's'];
   const pieces = PAINT.map((c, i) => {
-    const bar = i !== 6 && i !== 8;
-    const geo = i === 6 ? extrude(ring) : i === 8 ? extrude(bowl) : new T.RoundedBoxGeometry(W, W, W, 6, 0.3);
+    const bar = !moulded[i];
+    const geo = moulded[i] ? extrude(moulded[i]) : new T.RoundedBoxGeometry(W, W, W, 6, 0.3);
     const mesh = new T.Mesh(geo, new T.MeshPhysicalMaterial({ color: COLORS[c], roughness: 0.5, specularIntensity: 0.35, clearcoat: 0.2, clearcoatRoughness: 0.3 }));
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false; // bar geometry is stretched in place

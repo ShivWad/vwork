@@ -1,7 +1,9 @@
-// A radio modelled in code. Left of the line: the mesh. Right of it: the finished surface.
+// The helmet from media/helmet. Left of the line: the mesh. Right of it: the finished surface.
 import * as T from './vendor/three.js';
 
-export function startModel({ canvas, reduced }) {
+const FILES = new URL('../media/helmet/', import.meta.url).href;
+
+export async function startModel({ canvas, reduced }) {
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setScissorTest(true);
   renderer.autoClear = false;
@@ -15,55 +17,42 @@ export function startModel({ canvas, reduced }) {
   Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
   scene.add(key);
 
-  const plastic = (color, roughness = 0.42) => new T.MeshPhysicalMaterial({ color, roughness, clearcoat: 0.5, clearcoatRoughness: 0.3 });
-  const body = plastic(0xffffff), dark = plastic(0x17235a, 0.6), accent = plastic(0xffc21a);
-  const metal = new T.MeshStandardMaterial({ color: 0xd9dde8, metalness: 1, roughness: 0.24 });
-  const glass = new T.MeshPhysicalMaterial({ color: 0xffe9a8, roughness: 0.12, clearcoat: 1, emissive: 0xffb52e, emissiveIntensity: 0.35 });
-  const radio = new T.Group(), parts = [];
-  const add = (geo, mat, x = 0, y = 0, z = 0, rot) => {
-    const m = new T.Mesh(geo, mat); m.position.set(x, y, z); if (rot) m.rotation.set(...rot);
-    m.castShadow = m.receiveShadow = true; radio.add(m); parts.push(m); return m;
+  const [glb, bodyColor, bodyNormal, bodyRough, glassColor, glassRough] = await Promise.all([
+    new T.GLTFLoader().loadAsync(FILES + 'helmet.glb'),
+    ...['body-color', 'body-normal', 'body-rough-metal', 'glass-color', 'glass-rough'].map(n => new T.TextureLoader().loadAsync(`${FILES}${n}.webp`))
+  ]);
+  bodyColor.colorSpace = glassColor.colorSpace = T.SRGBColorSpace;
+  for (const t of [bodyColor, bodyNormal, bodyRough]) t.anisotropy = 8;
+
+  // Repainting only touches painted areas: bare, worn metal keeps its own colour.
+  const paint = { uPaint: { value: new T.Color(0xffffff) }, uMix: { value: 0 } };
+  const body = new T.MeshStandardMaterial({ map: bodyColor, normalMap: bodyNormal, roughnessMap: bodyRough, metalnessMap: bodyRough, roughness: 1, metalness: 1 });
+  body.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, paint);
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform vec3 uPaint; uniform float uMix;')
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        float light = dot(diffuseColor.rgb, vec3(.2126, .7152, .0722));
+        vec3 coat = uPaint * mix(.45, 1.05, smoothstep(.0, .3, light));
+        diffuseColor.rgb = mix(diffuseColor.rgb, coat, uMix * (1. - smoothstep(.25, .7, metalnessFactor)));`);
   };
-  const Q = Math.PI / 2;
-  add(new T.RoundedBoxGeometry(8, 5, 2.4, 7, 0.55), body);
-  add(new T.CylinderGeometry(1.98, 1.98, 0.22, 56), dark, -1.75, -0.05, 1.18, [Q, 0, 0]);
-  add(new T.TorusGeometry(1.98, 0.13, 14, 64), accent, -1.75, -0.05, 1.26);
-  // Speaker holes, laid out in rings.
-  const holes = [[0, 0]];
-  for (let r = 1; r <= 5; r++) for (let i = 0; i < r * 6; i++) { const a = i / (r * 6) * Math.PI * 2; holes.push([Math.cos(a) * r * 0.33, Math.sin(a) * r * 0.33]); }
-  const dots = new T.InstancedMesh(new T.SphereGeometry(0.1, 10, 8), metal, holes.length), m4 = new T.Matrix4();
-  holes.forEach(([x, y], i) => dots.setMatrixAt(i, m4.makeTranslation(x - 1.75, y - 0.05, 1.28)));
-  radio.add(dots);
-  add(new T.RoundedBoxGeometry(2.9, 0.95, 0.2, 5, 0.09), dark, 2.05, 1.35, 1.19);
-  add(new T.RoundedBoxGeometry(2.6, 0.66, 0.12, 4, 0.05), glass, 2.05, 1.35, 1.27);
-  for (let i = 0; i < 11; i++) add(new T.BoxGeometry(0.03, i % 5 ? 0.16 : 0.32, 0.02), dark, 0.95 + i * 0.22, 1.42, 1.34);
-  add(new T.BoxGeometry(0.06, 0.6, 0.03), plastic(0xff4a1c), 2.45, 1.35, 1.345);
-  const knob = (x, y, r, mat) => {
-    add(new T.CylinderGeometry(r, r * 1.06, 0.5, 40), mat, x, y, 1.42, [Q, 0, 0]);
-    add(new T.TorusGeometry(r * 0.94, 0.05, 10, 40), mat, x, y, 1.67);
-    for (let i = 0; i < 20; i++) { const a = i / 20 * Math.PI * 2; add(new T.BoxGeometry(0.06, 0.07, 0.4), mat, x + Math.cos(a) * r * 1.03, y + Math.sin(a) * r * 1.03, 1.42, [0, 0, a]); }
-    add(new T.RoundedBoxGeometry(0.09, r * 0.55, 0.05, 3, 0.02), dark, x, y + r * 0.5, 1.69);
-  };
-  knob(1.3, -0.75, 0.72, accent);
-  knob(2.95, -0.55, 0.42, metal);
-  for (let i = 0; i < 3; i++) add(new T.RoundedBoxGeometry(0.42, 0.26, 0.24, 4, 0.08), i ? dark : plastic(0xff4a1c), 2.45 + i * 0.52, -1.65, 1.24);
-  const curve = new T.CatmullRomCurve3([[-3.2, 2.1], [-3.2, 3.1], [-2.7, 3.55], [0, 3.62], [2.7, 3.55], [3.2, 3.1], [3.2, 2.1]].map(([x, y]) => new T.Vector3(x, y, 0)), false, 'catmullrom', 0.35);
-  add(new T.TubeGeometry(curve, 72, 0.2, 14), dark);
-  add(new T.CylinderGeometry(0.06, 0.08, 4.6, 14), metal, 4.35, 4.1, -0.7, [0, 0, -0.32]);
-  add(new T.SphereGeometry(0.15, 18, 14), metal, 5.08, 6.28, -0.7);
-  for (const x of [-2.8, 2.8]) add(new T.RoundedBoxGeometry(1.1, 0.34, 1.7, 4, 0.12), dark, x, -2.58, 0);
-  scene.add(radio);
+  const glass = new T.MeshPhysicalMaterial({ map: glassColor, roughnessMap: glassRough, roughness: 1, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const helmet = glb.scene;
+  helmet.traverse(m => { if (m.isMesh) { m.material = m.name === 'Glass' ? glass : body; m.castShadow = m.receiveShadow = true; } });
+  helmet.scale.setScalar(7.6); // the file is one unit tall, centred
+  helmet.position.y = 1.04;
+  scene.add(helmet);
   const floor = new T.Mesh(new T.PlaneGeometry(60, 60), new T.ShadowMaterial({ color: 0x7a1600, opacity: 0.38 }));
-  floor.rotation.x = -Q; floor.position.y = -2.76; floor.receiveShadow = true; scene.add(floor);
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -2.76; floor.receiveShadow = true; scene.add(floor);
 
   const wire = new T.MeshBasicMaterial({ color: 0x17235a, wireframe: true });
-  let split = 0.42, yaw = -0.42, tilt = 0.12, goalYaw = yaw, goalTilt = tilt, w = 1, h = 1, raf = 0, visible = false, touched = false, t = 0;
+  let split = 0.42, yaw = -0.55, tilt = 0.12, goalYaw = yaw, goalTilt = tilt, w = 1, h = 1, raf = 0, visible = false, touched = false, t = 0;
 
   function draw() {
-    radio.rotation.y = yaw;
-    const dist = camera.aspect > 1.25 ? 25 : 31 / Math.max(camera.aspect, 0.7);
-    camera.position.set(0, 1.3 + Math.sin(tilt) * dist, Math.cos(tilt) * dist);
-    camera.lookAt(0.2, 1.3, 0);
+    helmet.rotation.y = yaw;
+    const dist = camera.aspect > 1.25 ? 20.5 : 21 / Math.max(camera.aspect, 0.8);
+    camera.position.set(0, 0.8 + Math.sin(tilt) * dist, Math.cos(tilt) * dist);
+    camera.lookAt(0.2, 0.8, 0);
     const x = Math.round(w * split);
     renderer.setScissor(0, 0, w, h); renderer.clear();
     floor.visible = false; scene.overrideMaterial = wire;
@@ -75,7 +64,7 @@ export function startModel({ canvas, reduced }) {
   const loop = now => {
     raf = requestAnimationFrame(loop);
     const dt = Math.min((now - last) / 1000, 0.05); last = now; t += dt;
-    if (!touched) goalYaw = -0.42 + Math.sin(t * 0.5) * 0.35;
+    if (!touched) goalYaw = -0.55 + Math.sin(t * 0.5) * 0.28;
     const k = 1 - Math.exp(-dt * 9);
     yaw += (goalYaw - yaw) * k; tilt += (goalTilt - tilt) * k;
     draw();
@@ -107,6 +96,6 @@ export function startModel({ canvas, reduced }) {
   });
   return {
     split(v) { split = v; if (reduced) draw(); },
-    paint(hex) { body.color.set(hex); if (reduced) draw(); }
+    paint(hex) { paint.uMix.value = hex ? 1 : 0; if (hex) paint.uPaint.value.set(hex); if (reduced) draw(); }
   };
 }

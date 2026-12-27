@@ -57,8 +57,9 @@ const view = $('.threed__view');
 new IntersectionObserver(([e], io) => {
   if (!e.isIntersecting) return;
   io.disconnect();
-  import('./model.js').then(({ startModel }) => {
-    const m = startModel({ canvas: $('canvas', view), reduced }), range = $('.cut__range');
+  import('./model.js').then(({ startModel }) => startModel({ canvas: $('canvas', view), reduced })).then(m => {
+    view.classList.add('is-ready');
+    const range = $('.cut__range');
     const sync = () => { view.style.setProperty('--x', `${range.value}%`); m.split(range.value / 100); };
     range.addEventListener('input', sync); sync();
     $$('.paint input').forEach(i => { i.addEventListener('change', () => m.paint(i.value)); if (i.checked) m.paint(i.value); });
@@ -68,55 +69,6 @@ new IntersectionObserver(([e], io) => {
     $('.paint').hidden = true; $('.threed__fallback').hidden = false;
   });
 }, { rootMargin: '600px' }).observe(view);
-
-/* Edit demo. `focus` is where the subject sits across the shot, so each crop stays on it. */
-const shots = [
-  { d: 1.7, text: 'Start with a building', focus: 0.45, c: 'var(--sky)' },
-  { d: 1.6, text: 'Go round it', focus: 0.5, c: 'var(--yellow)' },
-  { d: 1.3, text: 'Walk up to the door', focus: 0.54, c: 'var(--red)' },
-  { d: 0.85, text: 'Ring the bell', focus: 0.55, c: 'var(--white)' },
-  { d: 1.1, text: 'Find the switch', focus: 0.49, c: 'var(--green)', t: '#fff' },
-  { d: 2, text: 'Cut the glass', focus: 0.5, c: 'var(--sky)' },
-  { d: 1.4, text: 'Post it', focus: 0.5, c: 'var(--yellow)' }
-];
-let clock = 0; shots.forEach(s => { s.at = clock; clock += s.d; });
-const frame = $('.editor__frame'), edit = $('video', frame), caption = $('.editor__caption'), track = $('.timeline__track'), head = $('.timeline__head');
-managed(edit, $('.timeline__play'), 'edit');
-const cells = shots.map(s => {
-  const b = Object.assign(document.createElement('button'), { type: 'button', textContent: s.text });
-  b.setAttribute('aria-label', `Go to shot: ${s.text}`);
-  b.style.cssText = `--d:${s.d};--c:${s.c};${s.t ? `--t:${s.t}` : ''}`;
-  b.addEventListener('click', () => { if (edit.readyState) edit.currentTime = s.at + 0.02; else { edit.addEventListener('loadedmetadata', () => { edit.currentTime = s.at + 0.02; }, { once: true }); edit.load(); } });
-  track.append(b); return b;
-});
-let current;
-function tick(time = edit.currentTime) {
-  const i = Math.max(0, shots.findLastIndex(s => time >= s.at - 0.01)), s = shots[i], cell = cells[i];
-  if (s !== current) { current = s; caption.textContent = s.text; reframe(); }
-  head.style.transform = `translateX(${cell.offsetLeft + cell.offsetWidth * Math.min(1, (time - s.at) / s.d)}px)`;
-}
-function reframe() {
-  const wide = frame.clientHeight * 16 / 9 / frame.clientWidth; // footage width relative to the crop
-  const x = wide > 1.01 ? (current.focus * wide - 0.5) / (wide - 1) : 0.5;
-  edit.style.objectPosition = `${Math.min(1, Math.max(0, x)) * 100}% 50%`;
-}
-if (edit.requestVideoFrameCallback) { const next = (_, meta) => { tick(meta.mediaTime); edit.requestVideoFrameCallback(next); }; edit.requestVideoFrameCallback(next); }
-else edit.addEventListener('timeupdate', () => tick());
-edit.addEventListener('seeked', () => tick());
-new ResizeObserver(() => { tick(); reframe(); }).observe(track);
-const RATIO = { '9:16': 9 / 16, '1:1': 1, '16:9': 16 / 9 };
-const formats = $$('.formats button');
-formats.forEach(b => b.addEventListener('click', () => {
-  const from = frame.getBoundingClientRect();
-  press(formats, b); frame.dataset.format = b.dataset.format; frame.style.aspectRatio = RATIO[b.dataset.format];
-  reframe();
-  if (reduced) return;
-  // The crop itself opens or closes; the picture never stretches.
-  const to = frame.getBoundingClientRect(), dx = Math.max(0, (to.width - from.width) / 2), dy = Math.max(0, (to.height - from.height) / 2);
-  frame.animate([{ clipPath: `inset(${dy}px ${dx}px round 22px)` }, { clipPath: 'inset(0 round 22px)' }], { duration: 600, easing: 'cubic-bezier(.16,1,.3,1)' });
-}));
-frame.style.aspectRatio = RATIO['9:16'];
-tick(0);
 
 /* Finished films: load on play, one at a time. */
 const films = $$('.film');
@@ -147,7 +99,7 @@ send.textContent = wa ? 'Send on WhatsApp' : mail ? 'Send by email' : 'Copy brie
 const message = () => {
   const f = new FormData(form), need = f.getAll('need'), name = f.get('name').trim(), about = f.get('about').trim();
   if (!need.length && !about) return null;
-  return [`Hi Vwork${name ? `, this is ${name}` : ''}.`, need.length && `I need: ${need.join(', ')}.`, about].filter(Boolean).join('\n');
+  return [`Hi V Works${name ? `, this is ${name}` : ''}.`, need.length && `I need: ${need.join(', ')}.`, about].filter(Boolean).join('\n');
 };
 const waUrl = t => `https://wa.me/${wa}?text=${encodeURIComponent(t)}`, mailUrl = t => `mailto:${mail}?subject=${encodeURIComponent('New project')}&body=${encodeURIComponent(t)}`;
 const need = () => { const t = message(); status.textContent = t ? '' : 'Pick at least one piece, or tell us what you are making.'; return t; };
