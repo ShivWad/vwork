@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vwork | 3D websites, 3D work, web development and video</title>
+<meta name="description" content="Vwork builds 3D websites, 3D models, web products, reels and YouTube edits. Open four projects that run in your browser.">
+<meta name="theme-color" content="#8fc4ff">
+<meta property="og:title" content="Vwork">
+<meta property="og:description" content="3D websites, 3D work, web development and video, built by one team.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://shivwad.github.io/vwork/media/share.jpg">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<!--
+THESIS: One team, one set of pieces. The name is a kit of thirteen moulded parts that rebuilds into each thing Vwork makes. Refuses the black studio page with a neon accent.
+OWN-WORLD: Moulded-plastic toy kit: sky, tomato, marigold, bottle green, white, navy. Whole-section colour fields, fat rounded type, chunky parts.
+STORY: Visitor sees the range, opens four running projects, looks inside a model, reframes an edit, then picks pieces and sends a brief.
+FIRST VIEWPORT: VWORK in real 3D across nearly the full width on sky blue; four controls rebuild it; headline bottom left, primary action bottom right.
+FORM: Construction kit, position 5 of 7, seed a2229bf2.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+<a class="skip" href="#work">Skip to the work</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vwork" viewBox="-.8 -3.1 28 6.2">
+    <g fill="none" stroke-width="1.4" stroke-linecap="round">
+      <path class="c-red" d="M0-2.3 1.7 2.3"/><path class="c-yellow" d="M3.4-2.3 1.7 2.3"/>
+      <path class="c-green" d="M5.3-2.3 6.5 2.3"/><path class="c-red" d="M7.9-1.6 9.3 2.3"/><path class="c-white" d="M7.9-1.6 6.5 2.3"/><path class="c-yellow" d="M10.5-2.3 9.3 2.3"/>
+      <circle class="c-ink" cx="14.6" cy="0" r="2.3"/>
+      <path class="c-white" d="M19.9.3 21.3 2.3"/><path class="c-yellow" d="M18.9-2.3v4.6"/><path class="c-red" d="M19.3-2.3h.4a1.2 1.2 0 0 1 0 2.4h-.4"/>
+      <path class="c-green" d="M23.4-2.3v4.6"/><path class="c-red" d="M24.4-.1 26.1-2.3"/><path class="c-yellow" d="M24.4.1 26.2 2.3"/>
+    </g>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a1 1 0 0 0 1.5.9l10.6-6.4a1 1 0 0 0 0-1.8L9.5 4.7A1 1 0 0 0 8 5.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 17 7M9.5 7H17v7.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<section class="hero" id="top">
+  <canvas class="hero__canvas" aria-hidden="true"></canvas>
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Vwork, top of page"><svg class="mark" aria-hidden="true"><use href="#vwork"/></svg></a>
+    <nav aria-label="Main">
+      <a class="nav__link" href="#work">Work</a>
+      <a class="nav__link" href="#threed">3D</a>
+      <a class="nav__link" href="#video">Video</a>
+      <a class="btn btn--ink btn--small" href="#brief">Start a project</a>
+    </nav>
+  </header>
+  <div class="hero__stage" aria-hidden="true"><svg class="hero__flat"><use href="#vwork"/></svg></div>
+  <div class="kit" role="group" aria-label="Rebuild the pieces as">
+    <button type="button" data-form="name" aria-pressed="true">Vwork</button>
+    <button type="button" data-form="website" aria-pressed="false">A website</button>
+    <button type="button" data-form="model" aria-pressed="false">A 3D model</button>
+    <button type="button" data-form="reel" aria-pressed="false">A reel</button>
+  </div>
+  <div class="hero__copy">
+    <h1>Websites, 3D and video from one team.</h1>
+    <div class="hero__side">
+      <p>Vwork builds 3D websites, models, web products, reels and YouTube edits. Bring one idea and we can make all of it.</p>
+      <div class="row">
+        <a class="btn btn--red" href="#brief">Start a project</a>
+        <a class="btn btn--white" href="#work">See the work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="work" id="work">
+  <div class="work__head">
+    <h2>Four projects. Open any of them.</h2>
+    <p>They all run in your browser. Try one here on the page or open it in its own tab.</p>
+  </div>
+
+  <article class="job job--wide" data-url="https://shivwad.github.io/tower_showcase/" data-name="Halden Residences">
+    <div class="job__screen"><video src="media/tower.mp4" poster="media/tower.jpg" muted loop playsinline preload="none" aria-label="The Halden tower turning at dusk, with a list of its levels"></video></div>
+    <div class="job__text">
+      <h3>Halden Residences</h3>
+      <p>Sell a building before it exists. Turn the tower, pick a level, lift it open and walk through the rooms.</p>
+      <p class="job__kind">3D website, demo with a sample building</p>
+      <div class="job__actions"></div>
+    </div>
+  </article>
+
+  <article class="job job--left" data-url="https://shivwad.github.io/house_tech_3d/" data-name="A touch changes everything">
+    <div class="job__screen"><video src="media/house.mp4" poster="media/house.jpg" muted loop playsinline preload="none" aria-label="Camera moving from a house at dusk through the front door to a wall switch"></video></div>
+    <div class="job__text">
+      <h3>A touch changes everything</h3>
+      <p>A film you scroll. Walk up to the house, ring the bell, go in, and try every switch in the range.</p>
+      <p class="job__kind">3D product story, prototype</p>
+      <div class="job__actions"></div>
+    </div>
+  </article>
+
+  <article class="job job--right" data-url="https://shivwad.github.io/hitamdemo/" data-name="Hitam Glass &amp; Decors">
+    <div class="job__screen"><video src="media/hitam.mp4" poster="media/hitam.jpg" muted loop playsinline preload="none" aria-label="A sheet of glass being cut into twelve panels over the words Made of Light"></video></div>
+    <div class="job__text">
+      <h3>Hitam Glass &amp; Decors</h3>
+      <p>One sheet of glass, cut into twelve products as you scroll.</p>
+      <p class="job__kind">3D website, concept demo</p>
+      <div class="job__actions"></div>
+    </div>
+  </article>
+
+  <article class="job job--flip" data-url="https://grill.shivwad.in/" data-name="DevGrill">
+    <div class="job__screen"><video src="media/grill.mp4" poster="media/grill.jpg" muted loop playsinline preload="none" aria-label="The DevGrill home page scrolling past a mock interview chat"></video></div>
+    <div class="job__text">
+      <h3>DevGrill</h3>
+      <p>Not everything needs a third dimension. DevGrill is a full web product: an AI interviewer that reads your resume, asks follow-ups and scores your answers.</p>
+      <p class="job__kind">Web development</p>
+      <div class="job__actions"></div>
+    </div>
+  </article>
+</section>
+
+<section class="threed" id="threed">
+  <div class="threed__text">
+    <h2>Look under the paint.</h2>
+    <p>This radio is a live 3D model. Drag it round, slide the line to see the mesh, change the colour.</p>
+    <p>We model products, buildings, props and scenes: light enough to load on a phone, or rendered out as stills and animation.</p>
+    <fieldset class="paint">
+      <legend>Body colour</legend>
+      <label style="--c:#ffffff"><input type="radio" name="paint" value="#ffffff" checked><span>White</span></label>
+      <label style="--c:#8fc4ff"><input type="radio" name="paint" value="#8fc4ff"><span>Sky</span></label>
+      <label style="--c:#0a7a52"><input type="radio" name="paint" value="#0a7a52"><span>Green</span></label>
+      <label style="--c:#27398c"><input type="radio" name="paint" value="#27398c"><span>Navy</span></label>
+    </fieldset>
+  </div>
+  <div class="threed__view">
+    <canvas tabindex="0" role="img" aria-label="3D radio. Use the left and right arrow keys to turn it."></canvas>
+    <div class="cut" aria-hidden="true"><i></i></div>
+    <input class="cut__range" type="range" min="0" max="100" value="42" aria-label="Mesh to finished surface">
+    <p class="threed__fallback" hidden>This model needs WebGL, which is switched off or unavailable in this browser.</p>
+  </div>
+  <figure class="film">
+    <div class="film__screen">
+      <video src="media/showreel.mp4" poster="media/showreel.jpg" playsinline preload="none" aria-label="3D showreel"></video>
+      <button class="film__play" type="button" aria-label="Play 3D showreel"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+    <figcaption><h3>3D showreel</h3><p>Helmets, speakers, earphones and more, modelled, lit and animated. 50 seconds, with sound.</p></figcaption>
+  </figure>
+</section>
+
+<section class="video" id="video">
+  <div class="video__head">
+    <h2>Films, reels and YouTube edits.</h2>
+    <p>From a brand film to a ten-second vertical cut, paced, titled and sized for where people will watch it.</p>
+  </div>
+  <figure class="film">
+    <div class="film__screen">
+      <video src="media/unity-mall.mp4" poster="media/unity-mall.jpg" playsinline preload="none" aria-label="Hitam and Unity Mall film"></video>
+      <button class="film__play" type="button" aria-label="Play Hitam and Unity Mall film"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+    </div>
+    <figcaption><h3>Hitam × Unity Mall</h3><p>A 30-second film following the Hitam Glass and Decors team at work on Unity Mall in Ujjain. Best with sound.</p></figcaption>
+  </figure>
+  <div class="editor__intro"><h3>One edit, every format</h3><p>This demo is cut from the websites above. Change the format and watch every shot get reframed.</p></div>
+  <div class="editor">
+    <div class="editor__room">
+      <div class="editor__frame" data-format="9:16">
+        <video src="media/edit.mp4" poster="media/edit.jpg" muted loop playsinline preload="none" aria-label="Demo edit of seven shots from Vwork projects"></video>
+        <p class="editor__caption" aria-hidden="true"></p>
+      </div>
+      <div class="formats" role="group" aria-label="Video format">
+        <button type="button" data-format="9:16" aria-pressed="true"><i style="--w:9;--h:16"></i>Reel</button>
+        <button type="button" data-format="1:1" aria-pressed="false"><i style="--w:13;--h:13"></i>Post</button>
+        <button type="button" data-format="16:9" aria-pressed="false"><i style="--w:16;--h:9"></i>YouTube</button>
+      </div>
+    </div>
+    <div class="timeline">
+      <button class="timeline__play" type="button" aria-label="Play edit"><svg><use href="#i-play"/></svg></button>
+      <div class="timeline__track"><div class="timeline__head" aria-hidden="true"></div></div>
+    </div>
+  </div>
+  <div class="shelf" hidden></div>
+</section>
+
+<section class="brief" id="brief">
+  <h2>Which pieces do you need?</h2>
+  <form novalidate>
+    <fieldset class="pick">
+      <legend class="sr">Services</legend>
+      <label><input type="checkbox" name="need" value="3D website"><span><b>3D website</b>Scroll stories, building explorers, product viewers</span></label>
+      <label><input type="checkbox" name="need" value="Website or web app"><span><b>Website or web app</b>Business sites, landing pages, full products</span></label>
+      <label><input type="checkbox" name="need" value="3D work"><span><b>3D work</b>Models, renders, animation</span></label>
+      <label><input type="checkbox" name="need" value="Reels"><span><b>Reels</b>Short vertical edits with captions</span></label>
+      <label><input type="checkbox" name="need" value="YouTube edit"><span><b>YouTube edit</b>Long videos cut, paced and titled</span></label>
+      <label><input type="checkbox" name="need" value="Something else"><span><b>Something else</b>Ask. We do a bit of everything</span></label>
+    </fieldset>
+    <div class="brief__fields">
+      <label class="field">Your name<input name="name" autocomplete="name"></label>
+      <label class="field">What are you making?<textarea name="about" rows="4" placeholder="A site for our new apartment project, plus reels for the launch"></textarea></label>
+      <div class="row">
+        <button class="btn btn--ink" type="submit">Copy brief</button>
+        <a class="btn btn--white" data-alt hidden></a>
+      </div>
+      <p class="brief__status" role="status"></p>
+    </div>
+  </form>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="mark" role="img" aria-label="Vwork"><use href="#vwork"/></svg>
+  <nav aria-label="Footer"><a href="#work">Work</a><a href="#threed">3D</a><a href="#video">Video</a><a href="#brief">Start a project</a><a data-instagram hidden>Instagram</a></nav>
+</footer>
+</body>
+</html>
