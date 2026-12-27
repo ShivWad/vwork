@@ -11,4 +11,4 @@ The brand is a kit of fourteen moulded plastic pieces that spell V WORKS and reb
 - **Work first:** previews are recordings of the real projects, labelled as demo, prototype or concept where true.
 - **Logo:** the `#vworks` SVG symbol. It is also the fallback when WebGL is unavailable.
 
-Image origins: `showreel` and `unity-mall` come from films supplied by the owner. Every other clip and still in `media/` was captured from the four live projects or from this site. `media/helmet/` is Zulfekar Ahmad's helmet model, copied from the Portfolio project. `media/design/` is cropped from the owner's portfolio PDF.
+Image origins: `showreel` and `unity-mall` come from films supplied by the owner. Every other clip and still in `media/` was captured from the four live projects or from this site. `media/design/` is cropped from the owner's portfolio PDF.

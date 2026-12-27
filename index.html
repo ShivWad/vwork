@@ -41,7 +41,7 @@
   <header class="nav">
     <a class="nav__logo" href="#top" aria-label="V Works, top of page"><svg class="mark" aria-hidden="true"><use href="#vworks"/></svg></a>
     <nav aria-label="Main">
-      <a class="nav__link" href="#work">Work</a>
+      <a class="nav__link" href="#work">Web</a>
       <a class="nav__link" href="#threed">3D</a>
       <a class="nav__link" href="#video">Video</a>
       <a class="nav__link" href="#design">Design</a>
@@ -76,7 +76,7 @@
 
 <section class="work" id="work">
   <div class="work__head">
-    <h2>Four projects. Open any of them.</h2>
+    <h2>Live projects. Open any of them.</h2>
     <p>They all run in your browser. Try one here on the page or open it in its own tab.</p>
   </div>
 
@@ -124,27 +124,27 @@
 <section class="threed" id="threed">
   <div class="threed__text">
     <h2>Look under the paint.</h2>
-    <p>This helmet is a live 3D model. Drag it round, slide the line to see the mesh, change the paint.</p>
+    <p>This little robot is a live 3D model. Drag it round, tap it, slide the line to see the mesh, change the paint.</p>
     <p>We model products, buildings, props and scenes: light enough to load on a phone, or rendered out as stills and animation.</p>
     <fieldset class="paint">
       <legend>Paint</legend>
-      <label style="--c:#5d6248"><input type="radio" name="paint" value="" checked><span>Original</span></label>
+      <label style="--c:#8fc4ff"><input type="radio" name="paint" value="#8fc4ff" checked><span>Sky</span></label>
       <label style="--c:#ffffff"><input type="radio" name="paint" value="#ffffff"><span>White</span></label>
-      <label style="--c:#8fc4ff"><input type="radio" name="paint" value="#8fc4ff"><span>Sky</span></label>
-      <label style="--c:#27398c"><input type="radio" name="paint" value="#27398c"><span>Navy</span></label>
+      <label style="--c:#ffc629"><input type="radio" name="paint" value="#ffc629"><span>Yellow</span></label>
+      <label style="--c:#0a7a52"><input type="radio" name="paint" value="#0a7a52"><span>Green</span></label>
     </fieldset>
   </div>
   <div class="threed__view">
-    <canvas tabindex="0" role="img" aria-label="3D helmet. Use the left and right arrow keys to turn it."></canvas>
+    <canvas tabindex="0" role="img" aria-label="3D toy robot, waving. Use the left and right arrow keys to turn it."></canvas>
     <div class="cut" aria-hidden="true"><i></i></div>
     <input class="cut__range" type="range" min="0" max="100" value="42" aria-label="Mesh to finished surface">
     <p class="threed__fallback" hidden>This model needs WebGL, which is switched off or unavailable in this browser.</p>
   </div>
   <figure class="film">
-    <figcaption><h2>3D product animation.</h2><p>Helmets, speakers, earphones and more, modelled, lit and animated. 50 seconds, with sound.</p></figcaption>
+    <figcaption><h2>3D/CGI commercials.</h2><p>Helmets, speakers, earphones and more, modelled, lit and animated. 50 seconds, with sound.</p></figcaption>
     <div class="film__screen">
-      <video src="media/showreel.mp4" poster="media/showreel.jpg" playsinline preload="none" aria-label="3D animation video"></video>
-      <button class="film__play" type="button" aria-label="Play 3D animation video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+      <video src="media/showreel.mp4" poster="media/showreel.jpg" playsinline preload="none" aria-label="3D/CGI commercials video"></video>
+      <button class="film__play" type="button" aria-label="Play 3D/CGI commercials video"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
     </div>
   </figure>
 </section>
@@ -166,29 +166,27 @@
 
 <section class="design" id="design">
   <div class="design__head">
-    <h2>Branding, print and app design.</h2>
-    <p>Logos, identities, posters, social media creatives and app interfaces.</p>
+    <h2>Branding and print design.</h2>
+    <p>Logos, identities, posters and social media creatives.</p>
   </div>
 
   <article class="case">
     <div class="case__text">
       <h3>Svarnika</h3>
       <p>An identity for a jewellery brand. The mark sets a diamond inside a lotus, and a high-contrast serif carries the name.</p>
-      <p>The same mark, maroon and gold run from the shopfront to the box to the app.</p>
+      <p>The same mark, maroon and gold run from the shopfront to the box.</p>
       <ul class="swatches" aria-label="Svarnika colours">
         <li style="--c:#edc484">EDC484</li><li style="--c:#f3d9b4">F3D9B4</li><li style="--c:#780524;--t:#fff">780524</li><li style="--c:#231918;--t:#fff">231918</li><li style="--c:#52131e;--t:#fff">52131E</li>
       </ul>
     </div>
     <img src="media/design/svarnika-shop.jpg" width="317" height="316" alt="Svarnika logo as a lit sign above a shop entrance" loading="lazy">
     <img src="media/design/svarnika-box.jpg" width="317" height="317" alt="Open and closed gold jewellery boxes with the Svarnika logo" loading="lazy">
-    <figure class="case__app"><img src="media/design/app.jpg" width="1613" height="806" alt="Thirteen screens of the Svarnika shopping app, from welcome and login to cart, checkout and order confirmation" loading="lazy"><figcaption>Svarnika shopping app, from welcome screen to order confirmation</figcaption></figure>
   </article>
 
   <div class="set">
-    <h3>Posters and standees</h3>
-    <div class="print">
+    <h3>Posters</h3>
+    <div>
       <img src="media/design/poster.jpg" width="864" height="573" alt="Bravon Black Friday watch poster on a concrete wall as a cyclist rides past" loading="lazy">
-      <img src="media/design/standee.jpg" width="283" height="684" alt="Elevate standee advertising a residential tower at dusk" loading="lazy">
     </div>
   </div>
 
@@ -239,6 +237,10 @@
         <a class="btn btn--white" data-alt hidden></a>
       </div>
       <p class="brief__status" role="status"></p>
+      <dl class="contact">
+        <dt>Call</dt><dd><a href="tel:+916363941085">6363941085</a></dd>
+        <dt>Email</dt><dd><a href="mailto:zulfekarahmad15@gmail.com">zulfekarahmad15@gmail.com</a><a href="mailto:shivwad2k@gmail.com">shivwad2k@gmail.com</a></dd>
+      </dl>
     </div>
   </form>
 </section>
@@ -246,7 +248,7 @@
 
 <footer class="foot">
   <svg class="mark" role="img" aria-label="V Works"><use href="#vworks"/></svg>
-  <nav aria-label="Footer"><a href="#work">Web</a><a href="#threed">3D</a><a href="#video">Video</a><a href="#design">Design</a><a href="#brief">Start a project</a><a data-instagram hidden>Instagram</a></nav>
+  <nav aria-label="Footer"><a href="#work">Web</a><a href="#threed">3D</a><a href="#video">Video</a><a href="#design">Design</a><a href="#brief">Start a project</a><a href="tel:+916363941085">Call 6363941085</a><a data-instagram hidden>Instagram</a></nav>
 </footer>
 </body>
 </html>

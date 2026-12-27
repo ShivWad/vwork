@@ -1,7 +1,7 @@
-// Everything you need to fill in before launch lives here.
+// Used by the enquiry form. The visible phone number and emails are in index.html.
 export const contact = {
   whatsapp: '', // digits only with country code, e.g. '919876543210'
-  email: '',    // e.g. 'hello@example.com'
+  email: 'zulfekarahmad15@gmail.com,shivwad2k@gmail.com', // enquiry form recipients, comma separated
   instagram: '' // full profile URL
 };
 

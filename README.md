@@ -12,14 +12,15 @@ Leave out `media/WE - WORKS PORTFILIO.pdf` too. It shows a personal name, phone 
 
 ## Before launch
 
-- `js/config.js`: add the WhatsApp number, email and Instagram link. While WhatsApp and email are blank, the enquiry form only copies the visitor's message.
+- `js/config.js`: the enquiry form emails the two addresses here. Add a WhatsApp number to send enquiries there instead, and an Instagram link to show it in the footer. The visible phone number and emails are in `index.html`.
 - `js/config.js`: add finished videos to `videos`. A shelf under the film appears automatically.
 - `index.html`: `og:image` points at the GitHub Pages address. Update it if you move to your own domain.
 
 ## Files
 
 - `js/hero.js`: the pieces that spell V WORKS and rebuild into other shapes. Shapes are listed in `FORMS`.
-- `js/model.js`: the helmet with the mesh slider and repaint shader. Its files are in `media/helmet/`, converted from `Helmet.fbx` and its 4096px textures in the Portfolio project.
+- `js/model.js`: the toy robot with the mesh slider and paint colours, modelled in code.
 - `js/main.js`: project previews, films, enquiry form.
-- `media/`: the two finished films and clips recorded from the four live projects. `media/design/` holds the branding, print and app work.
+- `media/`: the two finished films and clips recorded from the four live projects. `media/design/` holds the branding and print work.
 - `js/vendor/three.js`: Three.js bundled with only the parts used here (MIT licence alongside). Font: Gabarito (OFL, in `fonts/`).
+- `js/vendor/lenis.js`: smooth scrolling (Lenis 1.3.32, MIT licence alongside).

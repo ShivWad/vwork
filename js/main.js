@@ -1,9 +1,13 @@
 import { contact, videos } from './config.js';
+import Lenis from './vendor/lenis.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const icon = id => `<svg aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const press = (buttons, on) => buttons.forEach(b => b.setAttribute('aria-pressed', b === on));
+
+/* Smooth wheel scrolling and menu jumps. Touch keeps the phone's own scrolling; reduced motion turns it off. */
+const glide = reduced ? null : new Lenis({ autoRaf: true, lerp: 0.09, anchors: true, prevent: node => node.nodeName === 'TEXTAREA' });
 
 /* Hero: runs once through every form, then stays put. Any choice stops the tour. */
 const hero = $('.hero'), kit = $$('.kit button');
@@ -12,6 +16,12 @@ import('./hero.js').then(({ startHero }) => {
   let timer;
   const pick = b => { press(kit, b); scene.show(b.dataset.form); };
   kit.forEach(b => b.addEventListener('click', () => { clearTimeout(timer); pick(b); }));
+  // Coming back to the very top always brings the name back.
+  let left = false;
+  addEventListener('scroll', () => {
+    if (scrollY > 150) left = true;
+    else if (left && scrollY < 2) { left = false; clearTimeout(timer); pick(kit[0]); }
+  }, { passive: true });
   if (!reduced) {
     const tour = i => { timer = setTimeout(() => { pick(kit[i % kit.length]); if (i < kit.length) tour(i + 1); }, i === 1 ? 3400 : 2900); };
     tour(1);
@@ -48,7 +58,8 @@ $$('.job').forEach(job => {
     const on = !!frame;
     video.hidden = pause.hidden = on; on ? video.pause() : wants.get(video) && video.play().catch(() => {});
     screen.classList.toggle('is-live', on); live.textContent = on ? 'Close it' : 'Try it here';
-    if (on) screen.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    if (!on) return;
+    if (glide) glide.scrollTo(screen, { offset: (screen.offsetHeight - innerHeight) / 2 }); else screen.scrollIntoView({ block: 'center' });
   });
 });
 
@@ -107,7 +118,7 @@ form.addEventListener('submit', async e => {
   e.preventDefault();
   const t = need(); if (!t) return;
   if (wa) window.open(waUrl(t), '_blank', 'noopener');
-  else if (mail) location.href = mailUrl(t);
+  else if (mail) { location.href = mailUrl(t); status.textContent = 'Opening your email app. If nothing happens, call or email us using the details below.'; }
   else {
     try { await navigator.clipboard.writeText(t); status.textContent = 'Brief copied. Our contact details are coming soon.'; }
     catch { status.textContent = 'Your browser blocked copying. Select your text above and copy it by hand.'; }
